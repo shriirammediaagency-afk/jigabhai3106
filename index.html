@@ -38,6 +38,7 @@
     body {
       margin: 0;
       padding: 12px;
+      padding-bottom: 65px; /* Space for compact bottom-right popup on small screens */
       min-height: 100vh;
       background-color: #070e17;
       background-image: radial-gradient(circle at 50% 0%, #10243d 0%, #070e17 75%);
@@ -630,6 +631,81 @@
       opacity: 0;
       pointer-events: none;
     }
+
+    /* Compact ShriRam Media Agency Floating Popup */
+    .agency-promo-popup {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 9999;
+      background: rgba(16, 36, 61, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 7px 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: promoSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+    }
+
+    @keyframes promoSlideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .agency-promo-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .agency-promo-badge {
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+
+    .agency-promo-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .agency-promo-btn {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2ca3f2 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .agency-promo-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .agency-promo-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      margin-left: 2px;
+    }
+
+    .agency-promo-close:hover {
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -826,6 +902,18 @@
       </p>
     </div>
   </main>
+
+  <!-- Compact ShriRam Media Agency Promotion Popup -->
+  <div id="agencyPromo" class="agency-promo-popup" role="dialog" aria-label="ShriRam Media Agency Promotion">
+    <div class="agency-promo-info">
+      <span class="agency-promo-badge">Ads By</span>
+      <span class="agency-promo-title">ShriRam Media</span>
+    </div>
+    <a href="https://t.me/+IxJKZ-19yrMzMDM1" target="_blank" rel="noopener noreferrer" class="agency-promo-btn">
+      Contact &rarr;
+    </a>
+    <button type="button" class="agency-promo-close" onclick="document.getElementById('agencyPromo').style.display='none'" aria-label="Close">&times;</button>
+  </div>
 
   <!-- Anti-Fake-Click & Bot Protection Script -->
   <script>
